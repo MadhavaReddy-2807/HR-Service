@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Portal & Authentication | NexusHR</title>
+  <meta name="description" content="Sign in to the NexusHR Member Portal using your verified email credentials.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body style="background-color: var(--gray-50);">
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">N</div>
+        <span>NexusHR</span>
+        <span class="brand-badge">Intelligence</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="why-companies.html" class="nav-link">For Employers</a></li>
+          <li><a href="why-candidates.html" class="nav-link">For Candidates</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">
+          ← Back to Main
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem;">
+    <div class="container-narrow">
+
+      <!-- View 1: Authenticated Member Dashboard -->
+      <div id="auth-dashboard-view" style="display: none; background-color: #ffffff; border: 1px solid var(--gray-300); border-radius: var(--radius-md); padding: 2.5rem; box-shadow: var(--shadow-card);">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--gray-200);">
+          <div class="user-avatar-circle" style="width: 52px; height: 52px; font-size: 1.35rem;">U</div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.2rem;">
+              <h2 class="user-name-display" style="font-size: 1.35rem; color: var(--gray-900);">Member</h2>
+              <span class="badge-tag tag-success">Authenticated</span>
+            </div>
+            <div class="user-popover-email" style="font-size: 0.85rem; color: var(--gray-500);">user@domain.com</div>
+          </div>
+          <button class="btn btn-secondary btn-sm btn-logout-action" style="margin-left: auto;">
+            Sign Out
+          </button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 2rem;">
+          <div style="background-color: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 1.5rem;">
+            <strong style="display: block; font-size: 0.95rem; color: var(--gray-900); margin-bottom: 0.35rem;">Autonomous Screening Queue</strong>
+            <p style="font-size: 0.825rem; color: var(--gray-600); line-height: 1.5; margin-bottom: 1rem;">
+              Review automated candidate voice interviews, inspect live rubric scores, and approve finalists.
+            </p>
+            <a href="index.html#console" class="btn btn-primary btn-sm">Launch Console</a>
+          </div>
+
+          <div style="background-color: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 1.5rem;">
+            <strong style="display: block; font-size: 0.95rem; color: var(--gray-900); margin-bottom: 0.35rem;">Enterprise Talent Practices</strong>
+            <p style="font-size: 0.825rem; color: var(--gray-600); line-height: 1.5; margin-bottom: 1rem;">
+              Explore retained search parameters, recruiter capacity calculations, and 365-day replacement warranties.
+            </p>
+            <a href="why-companies.html" class="btn btn-secondary btn-sm">Explore Practices</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 2: Authentication Form Card -->
+      <div id="auth-form-card" class="form-card" style="max-width: 460px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.45rem; font-weight: 700; color: var(--gray-900); letter-spacing: -0.02em;">Member Access</h2>
+          <p style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.25rem;">Sign in with your verified email credentials</p>
+        </div>
+
+        <!-- Auth Tabs -->
+        <div class="auth-tabs-row">
+          <button class="auth-tab-btn active" data-tab="login">Sign In</button>
+          <button class="auth-tab-btn" data-tab="signup">Register</button>
+        </div>
+
+        <div id="form-alert-box" class="alert-box"></div>
+
+        <!-- Login Form -->
+        <form id="auth-login-form">
+          <div class="field-group" style="margin-bottom: 1rem;">
+            <label class="input-label">Email Address</label>
+            <input type="email" name="email" class="input-control" placeholder="user@company.com" required value="recruiter@enterprise.com">
+          </div>
+
+          <div class="field-group" style="margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <label class="input-label" style="margin: 0;">Password</label>
+              <a href="#" class="btn-show-reset" style="font-size: 0.75rem; color: var(--accent);">Forgot?</a>
+            </div>
+            <input type="password" name="password" class="input-control" placeholder="••••••••" required value="Password123!">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Sign In with Email
+          </button>
+
+          <div style="background-color: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 0.75rem; margin-top: 1.25rem; font-size: 0.75rem; color: var(--gray-600); line-height: 1.45;">
+            <strong>Test Credentials Loaded:</strong><br>
+            • Employer: <code>recruiter@enterprise.com</code> / <code>Password123!</code><br>
+            • Candidate: <code>talent@nexushr.com</code> / <code>Password123!</code>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="auth-signup-form" style="display: none;">
+          <div class="field-group" style="margin-bottom: 1rem;">
+            <label class="input-label">Full Name</label>
+            <input type="text" name="name" class="input-control" placeholder="Jane Doe" required>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 1rem;">
+            <label class="input-label">Account Purpose</label>
+            <select name="role" class="input-control">
+              <option value="Employer">Employer (Recruiting / Hiring)</option>
+              <option value="Candidate">Candidate (Seeking Opportunities)</option>
+            </select>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 1rem;">
+            <label class="input-label">Email Address</label>
+            <input type="email" name="email" class="input-control" placeholder="jane@company.com" required>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 1.25rem;">
+            <label class="input-label">Password</label>
+            <input type="password" name="password" class="input-control" placeholder="At least 6 characters" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Create Portal Account
+          </button>
+        </form>
+
+        <!-- Password Reset Form -->
+        <form id="auth-reset-form" style="display: none;">
+          <p style="font-size: 0.8rem; color: var(--gray-600); margin-bottom: 1rem;">
+            Enter your registered email address to receive password recovery instructions.
+          </p>
+          <div class="field-group" style="margin-bottom: 1.25rem;">
+            <label class="input-label">Registered Email</label>
+            <input type="email" name="email" class="input-control" placeholder="name@company.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-bottom: 0.75rem;">
+            Send Recovery Link
+          </button>
+          <button type="button" class="btn btn-secondary btn-full btn-show-login">
+            Return to Sign In
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer style="padding: 1.5rem 0; border-top: 1px solid var(--gray-200); background-color: #ffffff; text-align: center; font-size: 0.75rem; color: var(--gray-500);">
+    <div class="container">
+      &copy; 2026 NexusHR Global. Production Authenticated Service.
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth-service.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam) {
+      const targetBtn = document.querySelector(`.auth-tab-btn[data-tab="${tabParam}"]`);
+      if (targetBtn) targetBtn.click();
+      else if (tabParam === 'reset') {
+        const resetBtn = document.querySelector('.btn-show-reset');
+        if (resetBtn) resetBtn.click();
+      }
+    }
+  </script>
+</body>
+</html>
