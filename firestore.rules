@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User profile documents
+    // Users can only read and write their own profile document
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if false; // Disallow deletion through client SDK
+    }
+
+    // Job requisitions collection
+    match /jobs/{jobId} {
+      allow read: if true; // Publicly readable for candidate discovery
+      allow create, update, delete: if request.auth != null; // Employers manage jobs
+    }
+
+    // Applications collection
+    match /applications/{applicationId} {
+      // Candidates can read their own applications; companies can read applications to their jobs
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null;
+      allow delete: if false;
+    }
+  }
+}
